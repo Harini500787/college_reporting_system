@@ -1,0 +1,858 @@
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --primary: #716187;
+  --primary-hover: #5D4D78;
+  --accent: #D4C6E8;
+  --accent-light: #EEE8F6;
+  --background: #F7F5FA;
+  --card-bg: #FFFEFC;
+  --text-main: #342D40;
+  --text-muted: #766D83;
+  --border-color: #E1D9EB;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: var(--background);
+  color: var(--text-main);
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+  transition: 0.2s ease;
+}
+
+button {
+  cursor: pointer;
+  background: var(--primary);
+  color: white;
+  border: none;
+  border-radius: 7px;
+  transition: 0.25s ease;
+}
+
+button:hover {
+  background: var(--primary-hover);
+  transform: translateY(-1px);
+}
+
+.home {
+  min-height: 100vh;
+}
+
+/* Navigation */
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 22px 8%;
+  background: var(--primary);
+  color: white;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+.logo {
+  font-size: 27px;
+  font-weight: bold;
+  color: white;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+}
+
+.nav-links a {
+  font-size: 15px;
+  font-weight: 600;
+  color: white;
+}
+
+.nav-links a:hover {
+  color: var(--accent);
+}
+
+.register-btn {
+  background: var(--accent);
+  color: var(--text-main) !important;
+  padding: 11px 22px;
+  border-radius: 7px;
+}
+
+.register-btn:hover {
+  background: #E0D5EE;
+}
+
+/* Hero Section */
+
+.hero {
+  text-align: center;
+  padding: 100px 20px;
+  background: var(--accent-light);
+}
+
+.hero h1 {
+  font-size: 56px;
+  font-weight: 800;
+  margin-bottom: 20px;
+  color: var(--primary);
+  letter-spacing: -1px;
+}
+
+.hero p {
+  font-size: 18px;
+  line-height: 1.7;
+  max-width: 650px;
+  margin: 0 auto 30px;
+  color: var(--text-muted);
+}
+
+.primary-btn {
+  display: inline-block;
+  background: var(--primary);
+  color: white;
+  padding: 14px 30px;
+  border-radius: 7px;
+  font-weight: bold;
+  transition: background 0.3s ease;
+}
+
+.primary-btn:hover {
+  background: var(--primary-hover);
+}
+
+/* Features Section */
+
+.features {
+  padding: 70px 8%;
+  text-align: center;
+}
+
+.features h2 {
+  font-size: 32px;
+  margin-bottom: 40px;
+  color: var(--text-main);
+}
+
+.feature-container {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 22px;
+}
+
+.feature-card {
+  background: var(--card-bg);
+  padding: 35px 25px;
+  border-radius: 14px;
+  border: 1px solid var(--border-color);
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.feature-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.09);
+}
+
+.feature-card h3 {
+  margin-bottom: 15px;
+  color: var(--primary);
+}
+
+.feature-card p {
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+
+/* Responsive Design */
+
+@media (max-width: 800px) {
+  .feature-container {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 550px) {
+  .navbar {
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .nav-links {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+  }
+
+  .hero h1 {
+    font-size: 34px;
+  }
+
+  .feature-container {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Login Page */
+
+.login-page {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: var(--background);
+  padding: 20px;
+}
+
+.login-card {
+  width: 100%;
+  max-width: 420px;
+  background: var(--card-bg);
+  padding: 40px;
+  border-radius: 14px;
+  border: 1px solid var(--border-color);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+}
+
+.login-card h1 {
+  text-align: center;
+  color: var(--primary);
+  margin-bottom: 10px;
+}
+
+.login-card > p {
+  text-align: center;
+  color: var(--text-muted);
+  margin-bottom: 30px;
+}
+
+.login-card form {
+  display: flex;
+  flex-direction: column;
+}
+
+.login-card label {
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+
+.login-card input {
+  padding: 13px;
+  margin-bottom: 20px;
+  border: 1px solid var(--border-color);
+  border-radius: 7px;
+  outline: none;
+  font-size: 15px;
+}
+
+.login-card input:focus {
+  border-color: var(--primary);
+}
+
+.login-card button {
+  padding: 13px;
+  background: var(--primary);
+  color: white;
+  border: none;
+  border-radius: 7px;
+  font-size: 16px;
+  font-weight: bold;
+}
+
+.login-card button:hover {
+  background: var(--primary-hover);
+}
+
+.login-footer {
+  text-align: center;
+  margin-top: 25px;
+  font-size: 14px;
+}
+
+.login-footer a {
+  color: var(--primary);
+  font-weight: bold;
+}
+
+.login-card:has(input:nth-of-type(6)) {
+  max-width: 520px;
+}
+
+.login-card select {
+  padding: 13px;
+  margin-bottom: 20px;
+  border: 1px solid var(--border-color);
+  border-radius: 7px;
+  outline: none;
+  font-size: 15px;
+  background: white;
+  color: var(--text-main);
+}
+
+.login-card select:focus {
+  border-color: var(--primary);
+}
+
+/* Student Dashboard */
+
+.dashboard {
+  min-height: 100vh;
+  background: var(--background);
+}
+
+.dashboard-content {
+  padding: 50px 8%;
+}
+
+.dashboard-content h1 {
+  color: var(--primary);
+  font-size: 32px;
+  margin-bottom: 12px;
+}
+
+.dashboard-content > p {
+  color: var(--text-muted);
+  margin-bottom: 35px;
+  font-size: 16px;
+}
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: 30px;
+  row-gap: 30px;
+  margin-top: 30px;
+  margin-bottom: 45px;
+  align-items: stretch;
+}
+
+.dashboard-card {
+  background: var(--card-bg);
+  padding: 30px;
+  border-radius: 12px;
+  border: 1px solid var(--border-color);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.04);
+  transition: transform 0.3s ease;
+}
+
+.dashboard-card:hover {
+  transform: translateY(-5px);
+}
+
+.dashboard-card h3 {
+  color: var(--primary);
+  margin-bottom: 12px;
+}
+
+.dashboard-card p {
+  color: var(--text-muted);
+  line-height: 1.6;
+  margin-bottom: 20px;
+}
+
+.dashboard-card a {
+  display: inline-block;
+  background: var(--primary);
+  color: white;
+  padding: 10px 18px;
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+.dashboard-card a:hover {
+  background: var(--primary-hover);
+}
+
+.dashboard-grid .dashboard-card {
+  display: flex;
+  flex-direction: column;
+  min-height: 230px;
+  height: 100%;
+}
+
+.dashboard-grid .dashboard-card h3 {
+  margin-bottom: 18px;
+}
+
+.dashboard-grid .dashboard-card p {
+  margin-bottom: 12px;
+}
+
+.dashboard-grid .dashboard-card strong {
+  margin-top: auto;
+  color: #716187;
+  padding-top: 15px;
+}
+
+@media (max-width: 800px) {
+  .dashboard-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 550px) {
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .dashboard-content {
+    padding: 30px 5%;
+  }
+}
+
+/* Admin Dashboard */
+
+.admin-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: 30px;
+  row-gap: 30px;
+  margin-bottom: 45px;
+}
+
+.stat-card {
+  background: var(--card-bg);
+  padding: 30px;
+  border-radius: 12px;
+  border: 1px solid var(--border-color);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.04);
+}
+
+.stat-card h3 {
+  color: var(--text-muted);
+  font-size: 16px;
+  margin-bottom: 15px;
+}
+
+.stat-card h2 {
+  color: var(--primary);
+  font-size: 32px;
+}
+
+.admin-section-title {
+  color: var(--primary);
+  margin-top: 55px;
+  margin-bottom: 25px;
+  font-size: 24px;
+}
+
+.complaint-table {
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 20px;
+  overflow-x: auto;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.04);
+}
+
+.complaint-table table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 600px;
+}
+
+.complaint-table th,
+.complaint-table td {
+  padding: 16px;
+  text-align: left;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.complaint-table th {
+  background: var(--accent-light);
+  color: var(--primary);
+}
+
+.complaint-table td {
+  color: var(--text-main);
+}
+
+.complaint-table tr:hover {
+  background: var(--accent-light);
+}
+
+@media (max-width: 800px) {
+  .admin-stats {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Issue Reporting Page */
+
+.issue-card {
+  width: 100%;
+  max-width: 750px;
+  margin: 35px auto;
+  padding: 30px;
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  box-shadow: 0 4px 14px rgba(52, 45, 64, 0.06);
+}
+
+.issue-card textarea {
+  padding: 13px;
+  margin-bottom: 20px;
+  border: 1px solid var(--border-color);
+  border-radius: 7px;
+  outline: none;
+  font-size: 15px;
+  font-family: Arial, sans-serif;
+  resize: vertical;
+}
+
+.issue-card textarea:focus {
+  border-color: var(--primary);
+}
+
+.issue-card input[type="file"] {
+  background: #F7F5FA;
+  cursor: pointer;
+}
+
+.issue-card h2 {
+  text-align: center;
+  color: var(--primary);
+  margin-bottom: 12px;
+}
+
+.issue-card > p {
+  text-align: center;
+  color: var(--text-muted);
+  margin-bottom: 25px;
+}
+
+.issue-card form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.issue-card input,
+.issue-card select,
+.issue-card textarea {
+  width: 100%;
+  padding: 13px;
+  margin-bottom: 15px;
+}
+
+.issue-card button {
+  margin-top: 15px;
+}
+
+/* Booking Status */
+
+.booking-status-card {
+  max-width: 450px;
+  margin-top: 20px;
+}
+
+.booking-status-card h3 {
+  color: var(--primary);
+}
+
+.booking-pending {
+  display: inline-block;
+  width: fit-content;
+  background: #FFF4D6;
+  color: #946200 !important;
+  padding: 8px 14px;
+  border-radius: 6px;
+  font-weight: bold;
+  margin-top: 10px;
+}
+
+/* Booking Success Message */
+
+.booking-success {
+  background: #E5F3EC;
+  color: #246044;
+  border: 1px solid #B8DCC7;
+  padding: 14px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+  text-align: center;
+  font-weight: 600;
+}
+
+/* Multiple Booking Cards */
+
+.booking-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 25px;
+  margin-top: 20px;
+}
+
+.booking-list + p {
+  margin-top: 25px;
+  margin-bottom: 25px;
+  padding-left: 5px;
+}
+
+/* Cancel Booking Button */
+
+.cancel-booking-btn {
+  background: #dc2626;
+  color: white;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 6px;
+  margin-top: 15px;
+  font-weight: bold;
+}
+
+.cancel-booking-btn:hover {
+  background: #b91c1c;
+}
+
+/* Timetable Day Selector */
+
+.day-selector {
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+  margin: 30px 0;
+}
+
+.day-selector button {
+  padding: 12px 24px;
+  border: 1px solid var(--border-color);
+  background: var(--card-bg);
+  color: var(--primary);
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  transition: 0.3s ease;
+}
+
+.day-selector button:hover {
+  background: var(--accent-light);
+}
+
+.day-selector button.active-day {
+  background: var(--primary);
+  color: white;
+}
+
+/* Admin Hall Booking Button Spacing */
+
+.booking-list .dashboard-card button {
+  margin-right: 12px;
+  margin-top: 12px;
+  min-width: 90px;
+}
+
+.booking-list .dashboard-card button:last-child {
+  margin-right: 0;
+}
+
+/* Form Styling */
+
+input,
+select,
+textarea {
+  border: 1px solid var(--border-color);
+  border-radius: 7px;
+  background: white;
+  color: var(--text-main);
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: #9B8AB6;
+  box-shadow: 0 0 0 3px rgba(212, 198, 232, 0.35);
+}
+
+/* Shared Card Styling */
+
+.dashboard-card,
+.stat-card,
+.login-card,
+.issue-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  box-shadow: 0 4px 14px rgba(52, 45, 64, 0.06);
+}
+
+/* Navbar and Dashboard Theme */
+
+.navbar {
+  background: var(--primary);
+  color: white;
+}
+
+.navbar .logo {
+  color: white;
+}
+
+.nav-links a {
+  color: white;
+}
+
+.nav-links a:hover {
+  color: var(--accent);
+}
+
+.dashboard {
+  background: var(--background);
+}
+
+.dashboard-content h1 {
+  color: var(--primary);
+}
+
+.dashboard-content > p {
+  color: var(--text-muted);
+}
+
+/* Common Heading Colors */
+
+.dashboard-card h3,
+.stat-card h3,
+.issue-card h2 {
+  color: var(--primary);
+}
+
+/* Login Background */
+
+.login-page {
+  background: var(--background);
+}
+
+/* Home Page Theme */
+
+.hero {
+  background: var(--accent-light);
+}
+
+.hero h1 {
+  color: var(--primary);
+}
+
+.hero p {
+  color: var(--text-muted);
+}
+
+.primary-btn,
+.register-btn {
+  transition: background 0.3s ease;
+}
+
+/* Table Theme */
+
+.complaint-table {
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  overflow-x: auto;
+}
+
+.complaint-table th {
+  background: var(--primary);
+  color: white;
+}
+
+.complaint-table td {
+  color: var(--text-main);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.complaint-table tr:hover {
+  background: var(--accent-light);
+}
+
+/* Status Colors */
+
+.booking-success {
+  background: #E5F3EC;
+  color: #246044;
+  border-color: #B8DCC7;
+}
+
+.booking-pending {
+  background: #FFF4D6;
+  color: #946200 !important;
+}
+
+/* Track Complaints Page */
+
+.complaint-tracking-summary {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 25px;
+  margin: 35px 0;
+}
+
+.tracking-stat {
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 25px;
+  box-shadow: 0 4px 14px rgba(52, 45, 64, 0.06);
+}
+
+.tracking-stat h3 {
+  color: var(--text-muted);
+  font-size: 15px;
+  margin-bottom: 12px;
+}
+
+.tracking-stat h2 {
+  color: var(--primary);
+  font-size: 30px;
+}
+
+.complaint-status {
+  display: inline-block;
+  padding: 7px 12px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: bold;
+  white-space: nowrap;
+}
+
+.status-pending {
+  background: #FFF4D6;
+  color: #946200;
+}
+
+.status-progress {
+  background: #E8E3F5;
+  color: #625080;
+}
+
+.status-resolved {
+  background: #E5F3EC;
+  color: #246044;
+}
+
+.tracking-note {
+  margin-top: 20px;
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+@media (max-width: 800px) {
+  .complaint-tracking-summary {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 550px) {
+  .complaint-tracking-summary {
+    grid-template-columns: 1fr;
+  }
+}
