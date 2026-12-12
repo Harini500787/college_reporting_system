@@ -1,3 +1,4 @@
+
 package com.college.campusadmin.auth;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -17,7 +18,8 @@ import com.college.campusadmin.user.UserRepository;
 import com.college.campusadmin.user.UserService;
 
 /**
- * Handles student registration, pending-approval staff registration, status checks, and JWT login.
+ * Handles student registration, pending-approval staff registration,
+ * status checks, and JWT login.
  */
 @Service
 public class AuthService {
@@ -50,14 +52,22 @@ public class AuthService {
         this.passwordEncoder = passwordEncoder;
     }
 
+    // STUDENT REGISTRATION
     public RegisterResponse register(RegisterRequest request) {
+
+        // Check password confirmation
+        if (!request.password().equals(request.confirmPassword())) {
+            throw new ResponseStatusException(
+                    HttpStatus.BAD_REQUEST,
+                    "Password and confirm password do not match."
+            );
+        }
+
+        // Verify Student ID and email against the student registry
         User user = userService.registerStudent(
-                request.name(),
-                request.email(),
-                request.password(),
                 request.registerNumber(),
-                request.department(),
-                request.year()
+                request.email(),
+                request.password()
         );
 
         return new RegisterResponse(
@@ -72,7 +82,9 @@ public class AuthService {
         );
     }
 
+    // STAFF REGISTRATION
     public StaffRegisterResponse registerStaff(StaffRegisterRequest request) {
+
         User staff = userService.registerStaffPendingApproval(
                 request.name(),
                 request.email(),
@@ -95,11 +107,14 @@ public class AuthService {
         );
     }
 
+    // STAFF REGISTRATION STATUS
     public StaffRegistrationStatusResponse checkStaffStatus(String email) {
         return userService.getStaffRegistrationStatus(email);
     }
 
+    // LOGIN FOR STUDENT, STAFF, AND ADMIN
     public LoginResponse login(LoginRequest request) {
+
         String rawIdentifier = request.email().trim();
         String normalizedEmail = rawIdentifier.toLowerCase();
 
@@ -108,21 +123,40 @@ public class AuthService {
                 .orElse(null);
 
         if (candidate == null) {
-            throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Incorrect email or password.");
+            throw new ResponseStatusException(
+                    HttpStatus.UNAUTHORIZED,
+                    "Incorrect email or password."
+            );
         }
 
         try {
             authenticationManager.authenticate(
-                    new UsernamePasswordAuthenticationToken(candidate.getEmail(), request.password())
+                    new UsernamePasswordAuthenticationToken(
+                            candidate.getEmail(),
+                            request.password()
+                    )
             );
+
         } catch (DisabledException ex) {
+
             if (passwordEncoder != null
-                    && !passwordEncoder.matches(request.password(), candidate.getPassword())) {
-                throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Incorrect email or password.");
+                    && !passwordEncoder.matches(
+                            request.password(),
+                            candidate.getPassword())) {
+                throw new ResponseStatusException(
+                        HttpStatus.UNAUTHORIZED,
+                        "Incorrect email or password."
+                );
             }
+
             throw buildDisabledAccountException(candidate);
+
         } catch (BadCredentialsException ex) {
-            throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Incorrect email or password.");
+
+            throw new ResponseStatusException(
+                    HttpStatus.UNAUTHORIZED,
+                    "Incorrect email or password."
+            );
         }
 
         String token = jwtService.generateToken(candidate);
@@ -137,33 +171,52 @@ public class AuthService {
         );
     }
 
+    // HANDLE DISABLED ACCOUNTS
     private ResponseStatusException buildDisabledAccountException(User disabledUser) {
+
         boolean isStaff = disabledUser.getRole() != null
-                && Role.STAFF.equalsIgnoreCase(disabledUser.getRole().getRoleName());
+                && Role.STAFF.equalsIgnoreCase(
+                        disabledUser.getRole().getRoleName()
+                );
 
         if (isStaff) {
-            if (User.APPROVAL_PENDING.equalsIgnoreCase(disabledUser.getApprovalStatus())
-                    || User.ACCOUNT_PENDING.equalsIgnoreCase(disabledUser.getAccountStatus())) {
+
+            if (User.APPROVAL_PENDING.equalsIgnoreCase(
+                    disabledUser.getApprovalStatus())
+                    || User.ACCOUNT_PENDING.equalsIgnoreCase(
+                            disabledUser.getAccountStatus())) {
+
                 return new ResponseStatusException(
                         HttpStatus.FORBIDDEN,
-                        "Your registration is waiting for Admin approval.");
+                        "Your registration is waiting for Admin approval."
+                );
             }
-            if (User.APPROVAL_REJECTED.equalsIgnoreCase(disabledUser.getApprovalStatus())
-                    || User.ACCOUNT_REJECTED.equalsIgnoreCase(disabledUser.getAccountStatus())) {
+
+            if (User.APPROVAL_REJECTED.equalsIgnoreCase(
+                    disabledUser.getApprovalStatus())
+                    || User.ACCOUNT_REJECTED.equalsIgnoreCase(
+                            disabledUser.getAccountStatus())) {
+
                 return new ResponseStatusException(
                         HttpStatus.FORBIDDEN,
-                        "Your registration request was not approved. Please contact the OneSpace administrator.");
+                        "Your registration request was not approved. Please contact the OneSpace administrator."
+                );
             }
+
             if (!disabledUser.isActive()
-                    || User.ACCOUNT_SUSPENDED.equalsIgnoreCase(disabledUser.getAccountStatus())) {
+                    || User.ACCOUNT_SUSPENDED.equalsIgnoreCase(
+                            disabledUser.getAccountStatus())) {
+
                 return new ResponseStatusException(
                         HttpStatus.FORBIDDEN,
-                        "Your staff account has been suspended or deactivated. Please contact the OneSpace administrator.");
+                        "Your staff account has been suspended or deactivated. Please contact the OneSpace administrator."
+                );
             }
         }
 
         return new ResponseStatusException(
                 HttpStatus.FORBIDDEN,
-                "Your account is inactive. Contact an administrator.");
+                "Your account is inactive. Contact an administrator."
+        );
     }
 }
