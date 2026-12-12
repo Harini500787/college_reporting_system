@@ -3,7 +3,6 @@ package com.college.campusadmin.user;
 import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 
 /**
@@ -19,8 +18,14 @@ public record UpdateProfileRequest(
         @Size(max = 100, message = "Department must be at most 100 characters")
         String department,
 
-        @NotNull(message = "Year is required")
         @Min(value = 1, message = "Year must be between 1 and 6")
         @Max(value = 6, message = "Year must be between 1 and 6")
-        Integer year
-) {}
+        Integer year,
+
+        @Size(max = 100, message = "Designation must be at most 100 characters")
+        String designation
+) {
+    public UpdateProfileRequest(String name, String department, Integer year) {
+        this(name, department, year, null);
+    }
+}

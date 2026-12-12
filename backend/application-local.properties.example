@@ -1,0 +1,11 @@
+# Copy this file to application-local.properties (which is gitignored)
+# or set DB_PASSWORD, JWT_SECRET, ADMIN_BOOTSTRAP_EMAIL, and ADMIN_BOOTSTRAP_PASSWORD environment variables.
+
+spring.datasource.password=YOUR_POSTGRES_PASSWORD
+app.jwt.secret=REPLACE_WITH_AT_LEAST_32_CHARACTER_RANDOM_SECRET_KEY
+
+# Optional: Bootstraps the first Admin account only when no ADMIN exists in the database
+app.admin.bootstrap-email=admin@onespace.edu
+app.admin.bootstrap-password=REPLACE_WITH_INITIAL_ADMIN_PASSWORD
+app.admin.bootstrap-name=System Admin
+app.admin.bootstrap-id=ADM-001

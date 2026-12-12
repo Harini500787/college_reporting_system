@@ -1,19 +1,51 @@
-
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
+import AppLayout from '../components/AppLayout';
+import { extractApiError } from '../services/api';
+import { getCategories, submitComplaint } from '../services/complaintService';
 import '../App.css';
 
 function IssueReport() {
   const [title, setTitle] = useState('');
   const [description, setDescription] = useState('');
-  const [category, setCategory] = useState('');
+  const [categoryId, setCategoryId] = useState('');
+  const [categories, setCategories] = useState([]);
+  const [loadingCategories, setLoadingCategories] = useState(true);
   const [location, setLocation] = useState('');
   const [priority, setPriority] = useState('');
-  const [image, setImage] = useState(null);
   const [error, setError] = useState('');
   const [message, setMessage] = useState('');
+  const [submitting, setSubmitting] = useState(false);
 
-  const handleSubmit = (e) => {
+  useEffect(() => {
+    let cancelled = false;
+
+    getCategories()
+      .then((res) => {
+        if (!cancelled) {
+          setCategories(res.data || []);
+          setError('');
+        }
+      })
+      .catch((err) => {
+        if (!cancelled) {
+          setError(extractApiError(err, 'Unable to load complaint categories.'));
+        }
+      })
+      .finally(() => {
+        if (!cancelled) {
+          setLoadingCategories(false);
+        }
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  const handleSubmit = async (e) => {
     e.preventDefault();
+    if (submitting) return;
 
     setError('');
     setMessage('');
@@ -28,74 +60,85 @@ function IssueReport() {
       return;
     }
 
-    if (!category || !location.trim() || !priority) {
+    if (!categoryId || !location.trim() || !priority) {
       setError('Please complete all required fields.');
       return;
     }
 
-    if (image) {
-      if (!image.type.startsWith('image/')) {
-        setError('Please upload a valid image file.');
-        return;
-      }
+    setSubmitting(true);
+    try {
+      const res = await submitComplaint({
+        title: title.trim(),
+        description: description.trim(),
+        categoryId: Number(categoryId),
+        location: location.trim(),
+        priority,
+      });
 
-      if (image.size > 5 * 1024 * 1024) {
-        setError('Image size must not exceed 5 MB.');
-        return;
-      }
+      setMessage(`Complaint #${res.data.id} submitted successfully!`);
+      setTitle('');
+      setDescription('');
+      setCategoryId('');
+      setLocation('');
+      setPriority('');
+    } catch (err) {
+      setError(extractApiError(err, 'Failed to submit complaint.'));
+    } finally {
+      setSubmitting(false);
     }
-
-    setMessage(
-      'Complaint details are valid! Actual submission will be available after backend integration.'
-    );
-
-    setTitle('');
-    setDescription('');
-    setCategory('');
-    setLocation('');
-    setPriority('');
-    setImage(null);
-    e.target.reset();
   };
 
   return (
-    <div className="login-page">
-      <div className="login-card issue-card">
-        <h1>Report an Issue</h1>
-        <p>Tell us about the problem on your campus.</p>
+    <AppLayout
+      title="Report an Issue"
+      subtitle="Submit a campus facility complaint for quick administrative assignment and resolution."
+      headerActions={
+        <Link to="/track-complaints" className="secondary-btn">
+          Track Complaints →
+        </Link>
+      }
+    >
+      <div className="login-card issue-card" style={{ marginTop: '10px' }}>
+        <h2>Complaint Details</h2>
+        <p>Provide accurate location and priority details so maintenance staff can respond quickly.</p>
 
         <form onSubmit={handleSubmit}>
           <label>Complaint Title</label>
           <input
             type="text"
-            placeholder="Enter complaint title"
+            placeholder="Enter complaint title (min 5 characters)"
             value={title}
             onChange={(e) => setTitle(e.target.value)}
+            minLength={5}
+            maxLength={150}
             required
           />
 
           <label>Description</label>
           <textarea
-            placeholder="Describe the issue in detail"
+            placeholder="Describe the issue in detail (min 15 characters)"
             rows="4"
             value={description}
             onChange={(e) => setDescription(e.target.value)}
+            minLength={15}
             required
           />
 
           <label>Category</label>
           <select
-            value={category}
-            onChange={(e) => setCategory(e.target.value)}
+            value={categoryId}
+            onChange={(e) => setCategoryId(e.target.value)}
+            disabled={loadingCategories}
             required
           >
-            <option value="">Select category</option>
-            <option value="classroom">Classroom</option>
-            <option value="electrical">Electrical</option>
-            <option value="maintenance">Maintenance</option>
-            <option value="cleanliness">Cleanliness</option>
-            <option value="water">Water Supply</option>
-            <option value="other">Other</option>
+            <option value="">
+              {loadingCategories ? 'Loading categories...' : 'Select category'}
+            </option>
+            {categories.map((cat) => (
+              <option key={cat.id} value={cat.id}>
+                {cat.name}
+              </option>
+            ))}
           </select>
 
           <label>Location</label>
@@ -104,6 +147,7 @@ function IssueReport() {
             placeholder="Enter building / room number"
             value={location}
             onChange={(e) => setLocation(e.target.value)}
+            maxLength={120}
             required
           />
 
@@ -114,35 +158,29 @@ function IssueReport() {
             required
           >
             <option value="">Select priority</option>
-            <option value="low">Low</option>
-            <option value="medium">Medium</option>
-            <option value="high">High</option>
-            <option value="urgent">Urgent</option>
+            <option value="LOW">Low</option>
+            <option value="MEDIUM">Medium</option>
+            <option value="HIGH">High</option>
+            <option value="URGENT">Urgent</option>
           </select>
 
-          <label>Upload Image (Optional)</label>
-          <input
-            type="file"
-            accept="image/*"
-            onChange={(e) => setImage(e.target.files[0] || null)}
-          />
-
-          {error && (
-            <p style={{ color: 'red', marginTop: '10px' }}>
-              {error}
-            </p>
-          )}
+          {error && <div className="error-banner">{error}</div>}
 
           {message && (
-            <p style={{ color: 'green', marginTop: '10px' }}>
-              {message}
-            </p>
+            <div className="booking-success">
+              {message}{' '}
+              <Link to="/track-complaints" style={{ textDecoration: 'underline' }}>
+                Track Status
+              </Link>
+            </div>
           )}
 
-          <button type="submit">Submit Complaint</button>
+          <button type="submit" disabled={submitting || loadingCategories}>
+            {submitting ? 'Submitting...' : 'Submit Complaint'}
+          </button>
         </form>
       </div>
-    </div>
+    </AppLayout>
   );
 }
 

@@ -24,8 +24,12 @@ public class JwtService {
     private final long expirationTimeMs;
 
     public JwtService(
-            @Value("${app.jwt.secret:OneSpaceDevelopmentSecretKey2026SecureKey123456789}") String secret,
+            @Value("${app.jwt.secret}") String secret,
             @Value("${app.jwt.expiration-ms:86400000}") long expirationTimeMs) {
+        if (secret == null || secret.isBlank() || secret.getBytes(StandardCharsets.UTF_8).length < 32) {
+            throw new IllegalStateException(
+                    "JWT_SECRET (app.jwt.secret) must be configured and at least 32 bytes long");
+        }
         this.secret = secret;
         this.expirationTimeMs = expirationTimeMs;
     }

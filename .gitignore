@@ -1,0 +1,8 @@
+.env
+.env.*
+!.env.example
+application-local.properties
+*.local.properties
+node_modules/
+target/
+dist/

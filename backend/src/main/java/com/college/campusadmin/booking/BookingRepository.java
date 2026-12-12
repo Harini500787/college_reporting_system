@@ -33,4 +33,6 @@ public interface BookingRepository extends JpaRepository<Booking, Long> {
             @Param("endTime") LocalDateTime endTime);
 
     List<Booking> findAllByOrderByStartTimeAsc();
+
+    List<Booking> findByBookedByUserIdOrderByStartTimeAsc(Long bookedByUserId);
 }

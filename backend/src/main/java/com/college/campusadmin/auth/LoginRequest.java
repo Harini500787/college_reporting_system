@@ -1,15 +1,23 @@
 package com.college.campusadmin.auth;
 
-import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 
+/**
+ * Request payload for Student, Staff, or Admin authentication.
+ * Admin login accepts either email or configured Admin ID/username in the {@code email} field.
+ */
 public record LoginRequest(
 
-        @NotBlank(message = "Email is required")
-        @Email(message = "Enter a valid email")
+        @NotBlank(message = "Email or Admin identifier is required")
         String email,
 
         @NotBlank(message = "Password is required")
-        String password
+        String password,
 
-) {}
+        String portal
+
+) {
+    public LoginRequest(String email, String password) {
+        this(email, password, null);
+    }
+}
