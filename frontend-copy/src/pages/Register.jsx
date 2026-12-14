@@ -68,7 +68,7 @@ function Register() {
               <div className="register-option-card" key={opt.to}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                   <span className="role-chip">{opt.badge}</span>
-                  <span style={{ color: 'var(--primary)' }}><Icon /></span>
+                  <span style={{ color: 'var(--heading-color)' }}><Icon /></span>
                 </div>
                 <h2>{opt.title}</h2>
                 <p>{opt.description}</p>

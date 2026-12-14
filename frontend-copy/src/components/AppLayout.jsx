@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link, NavLink } from 'react-router-dom';
 import { useAuth } from '../context/authContextValue';
+import { useTheme } from '../context/useTheme';
 import { getDashboardPathByRole } from '../utils/formatters';
 import { getPortalLabel, getPortalNavItems, getPortalThemeClass } from '../utils/navigation';
 import BackButton from './BackButton';
@@ -37,6 +38,7 @@ function AppLayout({
   children,
 }) {
   const { user, logout } = useAuth();
+  const { theme, toggleTheme } = useTheme();
   const [sidebarOpen, setSidebarOpen] = useState(false);
 
   const navItems = getPortalNavItems(user?.role);
@@ -67,6 +69,14 @@ function AppLayout({
           <Link to={dashboardPath} className="nav-desktop-only">Dashboard</Link>
           <Link to="/notifications" className="nav-desktop-only">Notifications</Link>
           <Link to="/profile" className="nav-desktop-only">Profile</Link>
+          <button
+            type="button"
+            className="theme-toggle-btn"
+            aria-label="Toggle dark and light theme"
+            onClick={toggleTheme}
+          >
+            {theme === 'dark' ? 'Light' : 'Dark'}
+          </button>
           <button type="button" className="nav-logout-btn" onClick={logout}>
             Logout
           </button>

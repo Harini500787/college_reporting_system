@@ -68,7 +68,7 @@ function IssueDetailModal({ issue, onClose }) {
           <p>{issue.description}</p>
         </div>
 
-        <h3 style={{ color: 'var(--primary)', marginTop: '20px', marginBottom: '12px' }}>
+        <h3 style={{ color: 'var(--heading-color)', marginTop: '20px', marginBottom: '12px' }}>
           Status Updates &amp; History
         </h3>
 

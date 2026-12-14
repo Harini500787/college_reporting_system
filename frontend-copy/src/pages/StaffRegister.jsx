@@ -237,7 +237,7 @@ function StaffRegister() {
         </form>
 
         <div className="profile-meta" style={{ marginTop: '22px', marginBottom: '12px' }}>
-          <h3 style={{ marginBottom: '8px', color: 'var(--primary)' }}>Check Registration Status</h3>
+          <h3 style={{ marginBottom: '8px', color: 'var(--heading-color)' }}>Check Registration Status</h3>
           <p style={{ marginBottom: '10px', fontSize: '13px' }}>
             Already submitted a request? Enter your official email to check whether it is Pending, Approved, or Rejected.
           </p>

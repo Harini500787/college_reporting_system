@@ -10,11 +10,13 @@ import {
   UsersIcon,
 } from '../components/Icons';
 import { useAuth } from '../context/authContextValue';
+import { useTheme } from '../context/useTheme';
 import { getDashboardPathByRole } from '../utils/formatters';
 import '../App.css';
 
 function Home() {
   const { isAuthenticated, user, logout } = useAuth();
+  const { theme, toggleTheme } = useTheme();
   const dashboardPath = user ? getDashboardPathByRole(user.role) : '/register';
 
   const getPortalTarget = (targetRole, directPath, loginPath) => {
@@ -70,6 +72,14 @@ function Home() {
               <Link to={dashboardPath}>My Dashboard</Link>
               <Link to="/notifications">Notifications</Link>
               <Link to="/profile">Profile</Link>
+              <button
+                type="button"
+                className="theme-toggle-btn"
+                aria-label="Toggle dark and light theme"
+                onClick={toggleTheme}
+              >
+                {theme === 'dark' ? 'Light' : 'Dark'}
+              </button>
               <button type="button" className="nav-logout-btn" onClick={logout}>
                 Logout
               </button>
@@ -78,6 +88,14 @@ function Home() {
             <>
               <Link to="/login">Login</Link>
               <Link to="/register" className="register-btn">Register</Link>
+              <button
+                type="button"
+                className="theme-toggle-btn"
+                aria-label="Toggle dark and light theme"
+                onClick={toggleTheme}
+              >
+                {theme === 'dark' ? 'Light' : 'Dark'}
+              </button>
             </>
           )}
         </div>

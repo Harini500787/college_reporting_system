@@ -160,7 +160,7 @@ function ClubEvents() {
           <p>No scheduled club events found for the selected filters.</p>
           <p style={{ marginTop: '10px', fontSize: '14px' }}>
             Planning a college event?{' '}
-            <Link to="/hall-booking" style={{ color: 'var(--primary)', fontWeight: 700, textDecoration: 'underline' }}>
+            <Link to="/hall-booking" style={{ color: 'var(--heading-color)', fontWeight: 700, textDecoration: 'underline' }}>
               Request a hall booking
             </Link>
             .

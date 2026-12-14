@@ -22,6 +22,7 @@
   --text-main: #182B46;
   --text-muted: #68778A;
   --border-color: #DCE3EC;
+  --heading-color: #182B46;
 }
 
 body {
@@ -1651,4 +1652,249 @@ textarea:focus {
   .analytics-grid {
     grid-template-columns: 1fr;
   }
+}
+/* Light Theme */
+:root {
+  --bg-color: #F7F6F2;
+  --text-color: #182B46;
+  --secondary-text: #68778A;
+  --navbar-bg: #FFFFFF;
+}
+
+/* Dark Theme */
+[data-theme="dark"] {
+  --bg-color: #131822;
+  --background: #131822;
+  --ivory: #1b2230;
+  --mist: #263145;
+  --accent: #2c384e;
+  --accent-light: #232c3e;
+  --card-bg: #1c2433;
+  --text-color: #f8fafc;
+  --text-main: #f8fafc;
+  --heading-color: #f8fafc;
+  --primary: #2d4b7a;
+  --primary-hover: #3b6099;
+  --secondary-text: #cbd5e1;
+  --text-muted: #cbd5e1;
+  --border-color: #334155;
+  --navbar-bg: #182030;
+}
+
+[data-theme="dark"] body,
+[data-theme="dark"] .home,
+[data-theme="dark"] .features,
+[data-theme="dark"] .portals-section,
+[data-theme="dark"] .dashboard,
+[data-theme="dark"] .portal-shell,
+[data-theme="dark"] .login-page {
+  background: var(--background);
+  color: var(--text-main);
+}
+
+[data-theme="dark"] h1,
+[data-theme="dark"] h2,
+[data-theme="dark"] h3,
+[data-theme="dark"] h4,
+[data-theme="dark"] label,
+[data-theme="dark"] p,
+[data-theme="dark"] td,
+[data-theme="dark"] li,
+[data-theme="dark"] .stat-card h2,
+[data-theme="dark"] .tracking-stat h2,
+[data-theme="dark"] .dashboard-content h1,
+[data-theme="dark"] .dashboard-card h3,
+[data-theme="dark"] .stat-card h3,
+[data-theme="dark"] .issue-card h2,
+[data-theme="dark"] .analytics-card h3,
+[data-theme="dark"] .booking-status-card h3,
+[data-theme="dark"] .login-card h1,
+[data-theme="dark"] .register-landing-card h1,
+[data-theme="dark"] .register-option-card h2,
+[data-theme="dark"] .modal-header h2,
+[data-theme="dark"] .admin-section-title,
+[data-theme="dark"] .sidebar-link,
+[data-theme="dark"] .role-chip,
+[data-theme="dark"] .nav-links a,
+[data-theme="dark"] .logo,
+[data-theme="dark"] .breadcrumbs a,
+[data-theme="dark"] .card-icon-badge {
+  color: var(--text-main);
+}
+
+[data-theme="dark"] .stat-card h3,
+[data-theme="dark"] .tracking-stat h3,
+[data-theme="dark"] .feature-card p,
+[data-theme="dark"] .dashboard-card p,
+[data-theme="dark"] .dashboard-content > p,
+[data-theme="dark"] .login-card > p,
+[data-theme="dark"] .issue-card > p,
+[data-theme="dark"] .register-landing-card > p,
+[data-theme="dark"] .register-option-card p,
+[data-theme="dark"] .page-header-bar p,
+[data-theme="dark"] .portals-section > p,
+[data-theme="dark"] .breadcrumbs,
+[data-theme="dark"] .tracking-note,
+[data-theme="dark"] .history-time,
+[data-theme="dark"] .portal-footer,
+[data-theme="dark"] .empty-state-box {
+  color: var(--text-muted);
+}
+
+[data-theme="dark"] .dashboard-grid .dashboard-card strong {
+  color: #e2e8f0;
+}
+
+[data-theme="dark"] .login-footer a {
+  color: #fca595;
+  font-weight: 600;
+}
+
+.theme-toggle-btn {
+  border: 1px solid rgba(255, 255, 255, 0.38);
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+  padding: 7px 14px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.theme-toggle-btn:hover,
+.theme-toggle-btn:focus-visible {
+  background: rgba(255, 255, 255, 0.22);
+  border-color: var(--coral);
+  color: #ffffff;
+  outline: none;
+}
+
+[data-theme="dark"] .navbar {
+  background: var(--navbar-bg);
+  border-bottom: 1px solid var(--border-color);
+}
+
+[data-theme="dark"] .portal-sidebar,
+[data-theme="dark"] .login-card,
+[data-theme="dark"] .register-landing-card,
+[data-theme="dark"] .modal-card,
+[data-theme="dark"] .complaint-table,
+[data-theme="dark"] .empty-state-box,
+[data-theme="dark"] .issue-detail-description,
+[data-theme="dark"] .tracking-stat,
+[data-theme="dark"] .analytics-card,
+[data-theme="dark"] .dashboard-card,
+[data-theme="dark"] .stat-card,
+[data-theme="dark"] .issue-card,
+[data-theme="dark"] .portal-footer {
+  background: var(--card-bg);
+  color: var(--text-main);
+  border-color: var(--border-color);
+}
+
+[data-theme="dark"] .register-option-card,
+[data-theme="dark"] .history-item,
+[data-theme="dark"] .issue-detail-grid {
+  background: #161d29;
+  color: var(--text-main);
+  border-color: var(--border-color);
+}
+
+[data-theme="dark"] .back-btn,
+[data-theme="dark"] .secondary-btn,
+[data-theme="dark"] .portal-tab,
+[data-theme="dark"] .day-selector button,
+[data-theme="dark"] .modal-close-btn,
+[data-theme="dark"] .sidebar-close-btn,
+[data-theme="dark"] .profile-meta,
+[data-theme="dark"] .sidebar-role-badge,
+[data-theme="dark"] .role-chip,
+[data-theme="dark"] .card-icon-badge {
+  background: var(--accent-light);
+  color: var(--text-main);
+  border-color: var(--border-color);
+}
+
+[data-theme="dark"] .back-btn:hover,
+[data-theme="dark"] .secondary-btn:hover,
+[data-theme="dark"] .portal-tab:hover,
+[data-theme="dark"] .day-selector button:hover,
+[data-theme="dark"] .modal-close-btn:hover,
+[data-theme="dark"] .sidebar-link:hover,
+[data-theme="dark"] .complaint-table tr:hover {
+  background: var(--accent);
+  color: #ffffff;
+}
+
+[data-theme="dark"] .day-selector button.active-day,
+[data-theme="dark"] .portal-tab.active,
+[data-theme="dark"] .sidebar-link.active {
+  background: var(--primary);
+  color: #ffffff;
+  border-color: var(--primary);
+}
+
+[data-theme="dark"] .complaint-table th {
+  background: #233044;
+  color: #f8fafc;
+}
+
+[data-theme="dark"] .portal-theme-student .sidebar-role-badge {
+  background: rgba(233, 135, 118, 0.22);
+  color: #fda494;
+}
+
+[data-theme="dark"] .portal-theme-staff .sidebar-role-badge {
+  background: rgba(145, 170, 154, 0.22);
+  color: #a7f3d0;
+}
+
+[data-theme="dark"] .portal-theme-admin .sidebar-role-badge {
+  background: rgba(169, 155, 203, 0.24);
+  color: #ddd6fe;
+}
+
+[data-theme="dark"] .booking-pending,
+[data-theme="dark"] .status-pending {
+  background: rgba(245, 158, 11, 0.22);
+  color: #fcd34d !important;
+  border: 1px solid rgba(245, 158, 11, 0.4);
+}
+
+[data-theme="dark"] .booking-success,
+[data-theme="dark"] .status-resolved {
+  background: rgba(34, 197, 94, 0.2);
+  color: #86efac;
+  border-color: rgba(34, 197, 94, 0.4);
+}
+
+[data-theme="dark"] .status-progress {
+  background: rgba(169, 155, 203, 0.24);
+  color: #ddd6fe;
+}
+
+[data-theme="dark"] .status-assigned {
+  background: rgba(59, 130, 246, 0.22);
+  color: #93c5fd;
+}
+
+[data-theme="dark"] .status-rejected,
+[data-theme="dark"] .error-banner {
+  background: rgba(239, 68, 68, 0.2);
+  color: #fca5a5;
+  border-color: rgba(239, 68, 68, 0.42);
+}
+
+[data-theme="dark"] input,
+[data-theme="dark"] select,
+[data-theme="dark"] textarea,
+[data-theme="dark"] .issue-card input[type="file"] {
+  background: #131822;
+  color: var(--text-main);
+  border-color: var(--border-color);
+}
+
+[data-theme="dark"] input::placeholder,
+[data-theme="dark"] textarea::placeholder {
+  color: #94a3b8;
 }

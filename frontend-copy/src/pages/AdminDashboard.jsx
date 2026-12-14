@@ -900,7 +900,7 @@ function AdminDashboard() {
         </div>
       )}
 
-      <h3 style={{ color: 'var(--primary)', marginBottom: '12px' }}>
+      <h3 style={{ color: 'var(--heading-color)', marginBottom: '12px' }}>
         Approved Staff Accounts &amp; Workload
       </h3>
 
@@ -1204,7 +1204,7 @@ function AdminDashboard() {
               <p><strong>Department:</strong> {selectedStudent.department || '—'}</p>
               <p><strong>Year:</strong> {selectedStudent.year ? `Year ${selectedStudent.year}` : '—'}</p>
             </div>
-            <h3 style={{ color: 'var(--primary)', marginBottom: '12px' }}>Submitted Complaints</h3>
+            <h3 style={{ color: 'var(--heading-color)', marginBottom: '12px' }}>Submitted Complaints</h3>
             {loadingStudentHistory ? (
               <p>Loading complaint history...</p>
             ) : studentHistory.length === 0 ? (
