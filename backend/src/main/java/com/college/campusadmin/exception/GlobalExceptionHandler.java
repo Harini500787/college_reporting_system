@@ -12,6 +12,8 @@ import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.server.ResponseStatusException;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Translates validation, security, and domain exceptions into consistent JSON error payloads.
@@ -76,11 +78,17 @@ public class GlobalExceptionHandler {
                 .body(Map.of("error", "A conflicting or duplicate record already exists"));
     }
 
-    @ExceptionHandler(Exception.class)
-    public ResponseEntity<Map<String, String>> handleGeneralException(
-            Exception ex) {
-        return ResponseEntity
-                .status(HttpStatus.INTERNAL_SERVER_ERROR)
-                .body(Map.of("error", "An unexpected error occurred"));
-    }
+   @ExceptionHandler(Exception.class)
+public ResponseEntity<Map<String, String>> handleGeneralException(
+        Exception ex) {
+
+    logger.error("Unexpected error while processing request", ex);
+
+    return ResponseEntity
+            .status(HttpStatus.INTERNAL_SERVER_ERROR)
+            .body(Map.of("error", "An unexpected error occurred"));
+}
+
+    private static final Logger logger =
+        LoggerFactory.getLogger(GlobalExceptionHandler.class);
 }
