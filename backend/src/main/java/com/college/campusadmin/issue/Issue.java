@@ -9,8 +9,14 @@ import java.time.Instant;
 public class Issue {
 
     public enum Status {
-        OPEN, ASSIGNED, IN_PROGRESS, RESOLVED, REJECTED
-    }
+    OPEN,
+    ASSIGNED,
+    IN_PROGRESS,
+    RESOLVED,
+    REJECTED,
+    REMOVED,
+    PENDING_ADMIN_CONFIRMATION
+}
 
     public enum Priority {
         LOW, MEDIUM, HIGH, URGENT
